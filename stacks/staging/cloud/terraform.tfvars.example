@@ -1,0 +1,12 @@
+region              = "nyc3"
+cluster_name        = "parity-staging"
+registry_name       = "parity-staging"
+spaces_bucket       = "parity-staging-avatars"
+tfstate_bucket      = "parity-tfstate"
+node_size           = "s-4vcpu-8gb"
+kubernetes_version  = ""
+app_host            = "staging.parity.example"
+cloudflare_zone_name = "parity.example"
+cloudflare_account_id = "00000000000000000000000000000000"
+cloudflare_zone_id    = "00000000000000000000000000000000"
+# do_token, spaces_*, cloudflare_api_token via TF_VAR_* or CI secrets
