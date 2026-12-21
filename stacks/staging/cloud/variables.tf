@@ -1,18 +1,22 @@
 variable "do_token" {
-  type      = string
-  sensitive = true
+  type        = string
+  sensitive   = true
+  description = "DigitalOcean API token. Set in terraform.tfvars (gitignored)."
+  default     = "placeholder-replace-me"
 }
 
 variable "spaces_access_id" {
-  type      = string
-  sensitive = true
-  default   = ""
+  type        = string
+  sensitive   = true
+  description = "Spaces access key for state + avatars. Set in terraform.tfvars."
+  default     = "placeholder-replace-me"
 }
 
 variable "spaces_secret_key" {
-  type      = string
-  sensitive = true
-  default   = ""
+  type        = string
+  sensitive   = true
+  description = "Spaces secret key. Set in terraform.tfvars."
+  default     = "placeholder-replace-me"
 }
 
 variable "region" {
@@ -65,16 +69,19 @@ variable "cloudflare_api_token" {
 }
 
 variable "cloudflare_account_id" {
-  type    = string
-  default = "00000000000000000000000000000000"
+  type        = string
+  description = "Optional override. Leave empty to use the account that owns cloudflare_zone_name."
+  default     = ""
 }
 
 variable "cloudflare_zone_id" {
-  type    = string
-  default = "00000000000000000000000000000000"
+  type        = string
+  description = "Optional override. Leave empty to resolve from cloudflare_zone_name via API."
+  default     = ""
 }
 
 variable "cloudflare_zone_name" {
-  type    = string
-  default = "parity.example"
+  type        = string
+  description = "Apex zone in Cloudflare (must exist before apply). Zone ID and account ID are looked up from this."
+  default     = "parity.example"
 }

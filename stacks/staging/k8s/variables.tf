@@ -42,13 +42,17 @@ variable "spaces_endpoint" {
 }
 
 variable "spaces_access_id" {
-  type      = string
-  sensitive = true
+  type        = string
+  sensitive   = true
+  description = "Same values as cloud stack terraform.tfvars."
+  default     = "placeholder-replace-me"
 }
 
 variable "spaces_secret_key" {
-  type      = string
-  sensitive = true
+  type        = string
+  sensitive   = true
+  description = "Same values as cloud stack terraform.tfvars."
+  default     = "placeholder-replace-me"
 }
 
 variable "state_bucket" {

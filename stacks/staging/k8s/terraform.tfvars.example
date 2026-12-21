@@ -1,11 +1,19 @@
-cluster_name     = "parity-staging"
-kubeconfig_path  = "~/.kube/config"
-app_host         = "staging.parity.example"
-acme_email       = "ops@parity.example"
-image_registry   = "registry.digitalocean.com/parity-staging"
-image_tag        = "staging"
-spaces_bucket    = "parity-staging-avatars"
-spaces_endpoint  = "nyc3.digitaloceanspaces.com"
-state_bucket     = "parity-tfstate"
-state_region     = "nyc3"
-# k8s_repo_path  = "../../../parity-k8s"
+# Copy to terraform.tfvars (gitignored). Keep spaces_* in sync with stacks/staging/cloud/terraform.tfvars.
+
+cluster_name    = "parity-staging"
+kubeconfig_path = "~/.kube/config"
+# app_host empty → read from cloud remote state after cloud apply
+app_host        = ""
+acme_email      = "ops@your-domain.com"
+image_registry  = "registry.digitalocean.com/parity-staging"
+image_tag       = "staging"
+spaces_bucket   = "parity-staging-avatars"
+spaces_endpoint = "nyc3.digitaloceanspaces.com"
+state_bucket    = "parity-tfstate"
+state_region    = "nyc3"
+# k8s_repo_path = "/absolute/path/to/parity-k8s"
+
+spaces_access_id  = "placeholder-replace-me"
+spaces_secret_key = "placeholder-replace-me"
+
+# cloudflare_tunnel_token = ""  # leave empty; use cloud stack remote state

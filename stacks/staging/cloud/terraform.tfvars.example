@@ -1,12 +1,23 @@
-region              = "nyc3"
-cluster_name        = "parity-staging"
-registry_name       = "parity-staging"
-spaces_bucket       = "parity-staging-avatars"
-tfstate_bucket      = "parity-tfstate"
-node_size           = "s-4vcpu-8gb"
-kubernetes_version  = ""
-app_host            = "staging.parity.example"
-cloudflare_zone_name = "parity.example"
-cloudflare_account_id = "00000000000000000000000000000000"
-cloudflare_zone_id    = "00000000000000000000000000000000"
-# do_token, spaces_*, cloudflare_api_token via TF_VAR_* or CI secrets
+# Copy to terraform.tfvars (gitignored) — Terraform loads it automatically; no TF_VAR exports needed.
+
+region             = "nyc3"
+cluster_name       = "parity-staging"
+registry_name      = "parity-staging"
+spaces_bucket      = "parity-staging-avatars"
+tfstate_bucket     = "parity-tfstate"
+node_size          = "s-4vcpu-8gb"
+kubernetes_version = ""
+
+# Apex zone on Cloudflare (must already be Active). Zone ID + account ID are resolved via API unless overridden below.
+cloudflare_zone_name = "your-domain.com"
+# cloudflare_zone_id    = ""  # optional override
+# cloudflare_account_id = ""  # optional override; else taken from zone lookup
+
+# Public FQDN for tunnel + DNS + Ingress. Empty → app.<cloudflare_zone_name>
+app_host = ""
+
+# --- secrets (replace placeholders before real apply) ---
+cloudflare_api_token = "placeholder-replace-me"
+do_token             = "placeholder-replace-me"
+spaces_access_id     = "placeholder-replace-me"
+spaces_secret_key    = "placeholder-replace-me"

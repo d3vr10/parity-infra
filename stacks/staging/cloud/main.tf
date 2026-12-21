@@ -16,9 +16,9 @@ module "do" {
 module "cloudflare" {
   source = "../../../modules/cloudflare"
 
-  account_id  = var.cloudflare_account_id
-  zone_id     = var.cloudflare_zone_id
+  account_id  = local.cloudflare_account_id
+  zone_id     = local.cloudflare_zone_id
   zone_name   = var.cloudflare_zone_name
-  app_host    = var.app_host
+  app_host    = local.public_app_host
   tunnel_name = var.cluster_name
 }
