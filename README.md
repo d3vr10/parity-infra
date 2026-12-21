@@ -1,0 +1,26 @@
+# parity-infra
+
+Cloud and in-cluster operators. Two states:
+
+| Stack | Path | Owns |
+| --- | --- | --- |
+| Cloud | `stacks/staging/cloud` | VPC, DOKS, registry, Spaces, Cloudflare Tunnel + DNS |
+| Kubernetes | `stacks/staging/k8s` | Namespaces, Helm operators, Traefik, cloudflared, Vault bootstrap, apply `parity-k8s` |
+
+`k8s_repo_path` defaults to a sibling `parity-k8s` checkout.
+
+## Glue (do not write secrets to git)
+
+Values Terraform owns that manifests need:
+
+| Value | How it reaches the cluster |
+| --- | --- |
+| `app_host` | Cloud stack + k8s stack share it. `render-staging.sh` patches IngressRoute `Host()`. ConfigMap `parity-edge` in namespace `parity`. |
+| Tunnel token | Cloud output → k8s `helm_release.cloudflared` + Secret `cloudflared-tunnel-token`. Never committed. |
+| Traefik chart values | File in `parity-k8s/base/infra/traefik/values.yaml` (this repo reads it). |
+
+Writing generated YAML into the k8s git repo is worse for secrets and races the git history. Non-secret host patches belong in an apply-time working copy (already what `render-staging.sh` does).
+
+Placeholders: `cloudflare_api_token`, account/zone IDs in `terraform.tfvars.example`. Apply against Cloudflare only after real credentials exist.
+
+Helm: Traefik `43.3.1`, cloudflare-tunnel-remote (token chart), plus cert-manager / ESO / CNPG / Vault.
