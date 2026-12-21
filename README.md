@@ -15,7 +15,7 @@ Values Terraform owns that manifests need:
 
 | Value | How it reaches the cluster |
 | --- | --- |
-| `app_host` | Cloud stack + k8s stack share it. `render-staging.sh` patches IngressRoute `Host()`. ConfigMap `parity-edge` in namespace `parity`. |
+| `app_host` / `APP_HOST` | **Your public FQDN** (e.g. `app.example.com`). Cloud: tunnel ingress + proxied DNS CNAME. K8s: `render-staging.sh` → Traefik `Host()`, Vault CORS/WebAuthn. ConfigMap `parity-edge`. Not a second manual DNS entry in the dashboard. |
 | Tunnel token | Cloud output → k8s `helm_release.cloudflared` + Secret `cloudflared-tunnel-token`. Never committed. |
 | Traefik chart values | File in `parity-k8s/base/infra/traefik/values.yaml` (this repo reads it). |
 
