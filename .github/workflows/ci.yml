@@ -1,0 +1,24 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  terraform:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+      - name: Fmt
+        run: terraform fmt -check -recursive
+      - name: Validate cloud
+        working-directory: stacks/staging/cloud
+        run: terraform init -backend=false -input=false && terraform validate
+      - name: Validate k8s
+        working-directory: stacks/staging/k8s
+        env:
+          TF_VAR_spaces_access_id: ci
+          TF_VAR_spaces_secret_key: ci
+        run: terraform init -backend=false -input=false && terraform validate
