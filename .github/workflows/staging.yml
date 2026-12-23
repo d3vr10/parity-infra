@@ -75,7 +75,7 @@ jobs:
           TF_VAR_app_host: ${{ secrets.APP_HOST }}
           TF_VAR_acme_email: ${{ secrets.ACME_EMAIL }}
           TF_VAR_image_registry: registry.digitalocean.com/parity-staging
-          TF_VAR_image_tag: ${{ inputs.image_tag }}
+          TF_VAR_image_tag: ${{ inputs.image_tag || 'staging' }}
           TF_VAR_spaces_access_id: ${{ secrets.SPACES_ACCESS_ID }}
           TF_VAR_spaces_secret_key: ${{ secrets.SPACES_SECRET_KEY }}
           AWS_ACCESS_KEY_ID: ${{ secrets.SPACES_ACCESS_ID }}

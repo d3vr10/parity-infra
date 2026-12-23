@@ -1,11 +1,16 @@
 locals {
-  record_name = trimsuffix(var.app_host, ".${var.zone_name}")
+  record_name = var.app_host == var.zone_name ? "@" : trimsuffix(var.app_host, ".${var.zone_name}")
+}
+
+resource "random_id" "tunnel_secret" {
+  byte_length = 32
 }
 
 resource "cloudflare_zero_trust_tunnel_cloudflared" "app" {
-  account_id = var.account_id
-  name       = var.tunnel_name
-  config_src = "cloudflare"
+  account_id    = var.account_id
+  name          = var.tunnel_name
+  config_src    = "cloudflare"
+  tunnel_secret = random_id.tunnel_secret.b64_std
 }
 
 data "cloudflare_zero_trust_tunnel_cloudflared_token" "app" {

@@ -24,7 +24,7 @@ resource "terraform_data" "vault_bootstrap" {
     command     = "bash ${local.k8s_root}/scripts/vault-bootstrap.sh"
     working_dir = local.k8s_root
     environment = merge(local.apply_env, {
-      ALLOWLIST_PATH = "${local.infra_root}/../parity/deploy/compose/service-keys/allowlist.yaml"
+      ALLOWLIST_PATH = "${local.k8s_root}/bootstrap/allowlist.yaml"
     })
   }
 }

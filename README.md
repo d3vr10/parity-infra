@@ -21,6 +21,6 @@ Values Terraform owns that manifests need:
 
 Writing generated YAML into the k8s git repo is worse for secrets and races the git history. Non-secret host patches belong in an apply-time working copy (already what `render-staging.sh` does).
 
-Local secrets: copy `stacks/staging/*/terraform.tfvars.example` → `terraform.tfvars` (gitignored; auto-loaded). **Zone ID** is resolved from `cloudflare_zone_name`; optional `app_host` defaults to `app.<zone>`. See `stacks/staging/README.md`.
+Local secrets: copy `stacks/staging/*/terraform.tfvars.example` → `terraform.tfvars` (gitignored; auto-loaded). **Zone ID** is resolved from `cloudflare_zone_name`; optional `app_host` defaults to `app.<zone>`. Wrap `terraform` with `scripts/with-backend-env.sh` so Spaces keys from tfvars feed the S3 backend. See `stacks/staging/README.md`.
 
 Helm: Traefik `43.3.1`, cloudflare-tunnel-remote (token chart), plus cert-manager / ESO / CNPG / Vault.

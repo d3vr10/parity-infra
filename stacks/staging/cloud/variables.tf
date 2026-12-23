@@ -57,8 +57,8 @@ variable "kubernetes_version" {
 
 variable "app_host" {
   type        = string
-  description = "Public hostname served through Cloudflare Tunnel."
-  default     = "staging.parity.example"
+  description = "Public hostname. Empty becomes app.<cloudflare_zone_name>."
+  default     = ""
 }
 
 variable "cloudflare_api_token" {

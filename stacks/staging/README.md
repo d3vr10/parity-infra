@@ -23,7 +23,10 @@ Optional overrides: `cloudflare_zone_id`, `cloudflare_account_id`, explicit `app
 
 ## Apply order
 
-1. `cd cloud && terraform init && terraform apply`
-2. `cd ../k8s && terraform init && terraform apply`
+Spaces backend credentials come from `spaces_*` in `terraform.tfvars` via `scripts/with-backend-env.sh` (no shell exports after reboot).
 
-CI still uses GitHub Actions secrets; local applies use `terraform.tfvars` only.
+1. First time only: create the Spaces state bucket, or comment the `backend "s3"` block, apply once, then migrate state.
+2. `cd cloud && ../../../scripts/with-backend-env.sh terraform init -backend-config=backend.hcl.example && ../../../scripts/with-backend-env.sh terraform apply`
+3. `cd ../k8s && ../../../scripts/with-backend-env.sh terraform init -backend-config=backend.hcl.example && ../../../scripts/with-backend-env.sh terraform apply`
+
+CI still uses GitHub Actions secrets.
